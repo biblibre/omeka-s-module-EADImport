@@ -72,7 +72,7 @@ class IndexController extends AbstractActionController
 
             $xmlValidator = new XmlValidator;
             $validated = $xmlValidator->validateFeeds($xmlFilePath, $xmlSchemaPath);
-            if (! $validated) {
+            if (!$validated) {
                 $this->messenger()->addError(implode('/', $xmlValidator->displayErrors())); // @translate
                 return $this->redirect()->toRoute('admin/eadimport');
             }
@@ -110,10 +110,10 @@ class IndexController extends AbstractActionController
 
         $message = new Message(
             'Importing in background (%sjob #%d%s)', // @translate
-                sprintf(
-                    '<a href="%s">',
-                    htmlspecialchars($this->url()->fromRoute('admin/id', ['controller' => 'job', 'id' => $job->getId()]))
-                ),
+            sprintf(
+                '<a href="%s">',
+                htmlspecialchars($this->url()->fromRoute('admin/id', ['controller' => 'job', 'id' => $job->getId()]))
+            ),
             $job->getId(),
             '</a>'
         );

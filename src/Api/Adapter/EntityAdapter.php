@@ -102,7 +102,7 @@ class EntityAdapter extends AbstractEntityAdapter
 
         $counts = [];
         foreach ($results as $result) {
-            $type = str_replace('_','-', $result['resource_type']);
+            $type = str_replace('_', '-', $result['resource_type']);
             $typeIcon = "o-icon-$type";
             $counts[$typeIcon] = (int) $result['count'];
         }

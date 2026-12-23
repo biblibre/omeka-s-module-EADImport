@@ -99,10 +99,10 @@ class ImportJob extends AbstractJob
             $isItemSetImportDirectChild = $itemNode->hasAttribute('root_item_set_id');
             if ($isItemSetImportDirectChild) {
                 $itemSetData['dcterms:hasPart'][] = [
-                'property_id' => $hasPartId,
-                'type' => 'resource',
-                'value_resource_id' => $resource->id(),
-            ];
+                    'property_id' => $hasPartId,
+                    'type' => 'resource',
+                    'value_resource_id' => $resource->id(),
+                ];
             }
 
             $appendParentId = $this->appendIdOnChilds($itemNode, $resource->id());
@@ -123,9 +123,9 @@ class ImportJob extends AbstractJob
             $this->api->update('item_sets', $itemSet->id(), $itemSetData, [], ['isPartial' => true, 'collectionAction' => 'append']);
         }
 
-        if (! empty($parentsAndChilds)) {
+        if (!empty($parentsAndChilds)) {
             foreach ($parentsAndChilds as $parentId => $childsIds) {
-                if (! empty($parentsAndChilds[$parentId])) {
+                if (!empty($parentsAndChilds[$parentId])) {
                     $this->logger->info(sprintf('Childs of %s : %s ', $parentId, implode(";", $childsIds)));
 
                     $parentData = [];
@@ -134,16 +134,16 @@ class ImportJob extends AbstractJob
                         $childData = [];
 
                         $parentData['dcterms:hasPart'][] = [
-                        'property_id' => $hasPartId,
-                        'type' => 'resource',
-                        'value_resource_id' => $childId,
-                    ];
+                            'property_id' => $hasPartId,
+                            'type' => 'resource',
+                            'value_resource_id' => $childId,
+                        ];
 
                         $childData['dcterms:isPartOf'][] = [
-                        'property_id' => $isPartOfId,
-                        'type' => 'resource',
-                        'value_resource_id' => $parentId,
-                    ];
+                            'property_id' => $isPartOfId,
+                            'type' => 'resource',
+                            'value_resource_id' => $parentId,
+                        ];
                         $eadChildRepresentation = $this->api->search('eadimport_entities', ['entity_id' => $childId])->getContent()[0];
                         $this->api->update($eadChildRepresentation->resourceType(), $childId, $childData, [], ['isPartial' => true, 'collectionAction' => 'append']);
                     }
@@ -176,10 +176,10 @@ class ImportJob extends AbstractJob
                                     $propertyTerm = $this->propertiesMap[$propertyId];
 
                                     $itemData[$propertyTerm][] = [
-                                    'property_id' => $propertyId,
-                                    'type' => 'literal',
-                                    'is_public' => '1',
-                                    '@value' => $value->nodeValue,
+                                        'property_id' => $propertyId,
+                                        'type' => 'literal',
+                                        'is_public' => '1',
+                                        '@value' => $value->nodeValue,
                                     ];
                                 }
                             }
@@ -201,7 +201,7 @@ class ImportJob extends AbstractJob
                             'type' => 'literal',
                             'is_public' => '1',
                             '@value' => $value->nodeValue,
-                            ];
+                        ];
                     }
                 }
             }

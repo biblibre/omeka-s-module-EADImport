@@ -8,7 +8,7 @@ use EADImport\Controller\Admin\MappingModelController;
 
 class MappingModelControllerFactory implements FactoryInterface
 {
-    public function __invoke(ContainerInterface $serviceLocator, $requestedName, array $options = null)
+    public function __invoke(ContainerInterface $serviceLocator, $requestedName, ?array $options = null)
     {
         $mappingModelController = new MappingModelController($serviceLocator);
 
